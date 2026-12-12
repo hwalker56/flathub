@@ -50,8 +50,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/hwalker56/tealfm-rpc/archive/refs/heads/feat/gui.tar.gz",
-                    "sha256": "1e5d9b1b3323dad70e637eb73da2d155e9e09d6a96a493bca6da10951dcc391b"
+                    "url": "https://github.com/hwalker56/tealfm-rpc/archive/refs/tags/v1.0.0.tar.gz",
+                    "sha256": "749f5b0622027038d67dedbf74dd379dfa37902548aecaf3ed750b15fa830ffd"
                 }
             ]
         }
