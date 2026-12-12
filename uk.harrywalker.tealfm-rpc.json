@@ -1,0 +1,59 @@
+{
+    "id": "uk.harrywalker.tealfm-rpc",
+
+    "runtime": "org.kde.Platform",
+    "runtime-version": "6.11",
+    "sdk": "org.kde.Sdk",
+    "base": "io.qt.PySide.BaseApp",
+    "base-version": "6.11",
+
+    "build-options": {
+        "env": {
+            "BASEAPP_REMOVE_WEBENGINE": "1",
+            "BASEAPP_DISABLE_NUMPY": "1"
+        }
+    },
+
+    "cleanup-commands": [
+        "/app/cleanup-BaseApp.sh"
+    ],
+
+    "command": "tealfm-rpc-flatpak",
+    "finish-args": [
+        "--socket=fallback-x11",
+        "--socket=wayland",
+        "--device=dri",
+        "--share=ipc",
+        "--share=network",
+	"--filesystem=xdg-run/app/com.discordapp.Discord:create",
+	"--talk-name=org.kde.StatusNotifierWatcher"
+    ],
+    "modules": [
+        "python3-requirements.json",
+
+        {
+            "name": "tealfm_rpc",
+            "buildsystem" : "simple",
+            "build-commands" : [
+                "pip3 install --no-build-isolation --prefix=/app ./gui",
+                "install -Dm0644 gui/flatpak/icons/16x16.png /app/share/icons/hicolor/16x16/apps/uk.harrywalker.tealfm-rpc.png",
+                "install -Dm0644 gui/flatpak/icons/32x32.png /app/share/icons/hicolor/32x32/apps/uk.harrywalker.tealfm-rpc.png",
+                "install -Dm0644 gui/flatpak/icons/48x48.png /app/share/icons/hicolor/48x48/apps/uk.harrywalker.tealfm-rpc.png",
+                "install -Dm0644 gui/flatpak/icons/64x64.png /app/share/icons/hicolor/64x64/apps/uk.harrywalker.tealfm-rpc.png",
+                "install -Dm0644 gui/flatpak/icons/128x128.png /app/share/icons/hicolor/128x128/apps/uk.harrywalker.tealfm-rpc.png",
+                "install -Dm0644 gui/flatpak/icons/256x256.png /app/share/icons/hicolor/256x256/apps/uk.harrywalker.tealfm-rpc.png",
+                "install -Dm0644 gui/flatpak/icons/512x512.png /app/share/icons/hicolor/512x512/apps/uk.harrywalker.tealfm-rpc.png",
+                "install -Dm0644 gui/flatpak/uk.harrywalker.tealfm-rpc.desktop /app/share/applications/uk.harrywalker.tealfm-rpc.desktop",
+                "install -Dm0644 gui/flatpak/uk.harrywalker.tealfm-rpc.metainfo.xml /app/share/metainfo/uk.harrywalker.tealfm-rpc.metainfo.xml",
+                "install -Dm0755 gui/flatpak/run.sh /app/bin/tealfm-rpc-flatpak"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://github.com/hwalker56/tealfm-rpc/archive/refs/heads/feat/gui.tar.gz",
+                    "sha256": "1e5d9b1b3323dad70e637eb73da2d155e9e09d6a96a493bca6da10951dcc391b"
+                }
+            ]
+        }
+    ]
+}
